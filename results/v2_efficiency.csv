@@ -1,0 +1,14 @@
+model,scope,device_kind,params_M,gmacs,latency_ms,fps,size_MB,device,image_size,batch_size
+teacher_resnet18,teacher,cuda,2.7828,7.3767,5.174,193.2754,11.1932,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+resnet18,student,cuda,2.7828,7.3767,5.1662,193.5665,11.198,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+resnet18,pipeline,cuda,5.5656,14.7535,9.9105,100.9029,22.3952,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+resnet10t,student,cuda,1.2494,4.8401,3.9357,254.0849,5.0439,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+resnet10t,pipeline,cuda,4.0322,12.2168,9.1507,109.2808,16.2403,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+mobilenetv3_small_100,student,cuda,0.9434,0.331,4.2652,234.453,4.0076,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+mobilenetv3_small_100,pipeline,cuda,3.7262,7.7077,22.516,44.4128,15.2093,NVIDIA GeForce RTX 4060 Laptop GPU,512,1
+resnet18,student,cpu,2.7828,7.3767,123.1671,8.1191,11.1968,cpu,512,1
+resnet18,pipeline,cpu,5.5656,14.7535,272.8018,3.6657,22.3927,cpu,512,1
+resnet10t,student,cpu,1.2494,4.8401,94.5738,10.5738,5.043,cpu,512,1
+resnet10t,pipeline,cpu,4.0322,12.2168,243.1384,4.1129,16.2381,cpu,512,1
+mobilenetv3_small_100,student,cpu,0.9434,0.331,51.5281,19.4069,4.0042,cpu,512,1
+mobilenetv3_small_100,pipeline,cpu,3.7262,7.7077,206.3195,4.8469,15.2046,cpu,512,1

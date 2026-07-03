@@ -1,0 +1,32 @@
+# v2 unified recipe — every model trains through the SAME path (engine.py).
+# pre-resized 512px mirror (scripts/preresize.py) — bit-identical tensors,
+# ~40x faster load; original: mvtec_ad_2/mvtec_ad_2
+data_root: data_cache/512
+device: cuda
+
+# training
+student: resnet18          # resnet18 | resnet10t | mobilenetv3_small_100
+use_cbam: false
+image_size: 512
+batch_size: 8
+epochs: 50
+optimizer: adamw           # adamw | sgd   (both runnable — rubric)
+                           # Phase 2 verdict: adamw >> sgd on fabric+walnuts
+                           # (aupro 0.137/0.207 vs 0.019/0.087)
+loss: mse                  # mse | cosine  (both runnable — rubric)
+lr_adamw: 0.001
+wd_adamw: 0.00001
+lr_sgd: 0.1                # scaled from STFPM's 0.4@bs32 -> bs8
+wd_sgd: 0.0001
+amp: true
+seed: 42
+
+# anomaly map / evaluation
+fusion: mean               # mean | prod (STFPM original)
+sigma: 4
+eval_batch: 2
+
+# train-only threshold policies (both computed; headline policy fixed in Phase 2)
+thr_k: 2.0                 # musigma: T = mu + k*sigma of train scores
+thr_q: 99.9                # valquant: percentile of validation-good pixel scores
+pp_radius: 12              # multi-oriented closing radius

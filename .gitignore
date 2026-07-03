@@ -1,0 +1,39 @@
+# Data & large artifacts (do NOT commit — dataset license is research/non-commercial)
+mvtec_ad_2/
+data_cache/
+benchmark/
+挑战赛报告/
+_v1_backup/
+*.tar.gz
+submission/
+*.pdf
+*.docx
+
+# Course deliverables and working notes live outside this code repository
+/AIT304_*
+docs/report_*.md
+docs/progress_updates.md
+update I/
+update II/
+update III/
+
+# Bulky intermediates
+results/qual/
+
+# Checkpoints (trained models are shared via OneDrive instead)
+checkpoints/
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
